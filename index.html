@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<title>Remote Non‑IT Job Agent</title>
+<style>
+:root{--navy:#102a43;--blue:#176b87;--teal:#d8f3ee;--bg:#f4f7fb;--ink:#172b4d;--muted:#607087;--line:#dbe3ed;--white:#fff;--orange:#fff1d6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(130deg,#102a43,#176b87);color:white;padding:28px 18px 34px}
+.wrap{max-width:1100px;margin:auto}.eyebrow{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;opacity:.82;font-weight:700}
+h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.08;margin:10px 0}.hero p{max-width:720px;color:#e1edf5;margin:12px 0 0}
+main{max-width:1100px;margin:-16px auto 40px;padding:0 14px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 8px 24px #102a4309}
+h2{font-size:1.1rem;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}.field{grid-column:span 4}.field.wide{grid-column:span 6}.field.full{grid-column:1/-1}
+label{display:block;font-weight:700;font-size:.83rem;margin:0 0 6px}input,select{width:100%;border:1px solid #c8d4e2;border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.btn{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:750;cursor:pointer;background:var(--blue);color:white}.btn.secondary{background:#eaf1f7;color:var(--navy)}.btn.outline{background:white;color:var(--blue);border:1px solid #a8c8d5}.btn:focus,input:focus,select:focus{outline:3px solid #78c9dd66;outline-offset:1px}
+.status{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}.pill{display:inline-block;background:#e7f7f2;color:#12634f;padding:4px 9px;border-radius:99px;font-size:.75rem;font-weight:800}
+.joblist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.job{border:1px solid var(--line);border-radius:14px;padding:16px;background:white;display:flex;flex-direction:column;gap:9px;min-width:0}.job h3{font-size:1.03rem;line-height:1.3;margin:0}.company{font-weight:700;color:#36546c}.meta{font-size:.84rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:7px}.tag{background:#edf3f8;padding:3px 8px;border-radius:6px}.jobfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:5px}.jobfoot a{font-weight:750;color:#176b87;text-decoration:none}.jobfoot a:hover{text-decoration:underline}.save{background:#f1f5f9;color:#234;border:1px solid var(--line);border-radius:8px;padding:7px 9px;cursor:pointer}
+.empty{padding:28px 14px;text-align:center;color:var(--muted);border:1px dashed #c4d0df;border-radius:14px;grid-column:1/-1}.notice{background:var(--orange);border-radius:12px;padding:12px 14px;color:#654a17;font-size:.88rem}.small{font-size:.85rem;color:var(--muted)}.links{display:flex;flex-wrap:wrap;gap:8px}.links a{display:inline-block;border:1px solid var(--line);padding:8px 10px;border-radius:9px;color:var(--blue);font-weight:700;text-decoration:none;background:#fff}.saved-list{display:flex;flex-direction:column;gap:8px}.saved-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px}.saved-row a{color:var(--blue);font-weight:700;text-decoration:none}footer{text-align:center;color:var(--muted);font-size:.8rem;padding:10px 18px 30px}
+@media(max-width:700px){.field,.field.wide{grid-column:1/-1}.joblist{grid-template-columns:1fr}.panel{padding:15px}header{padding-top:23px}}
+</style>
+</head>
+<body>
+<header><div class="wrap hero"><div class="eyebrow">Free • No sign-up • Non-IT focus</div><h1>Remote Non‑IT Job Agent</h1><p>Find remote jobs that match your skills, filter out most technical roles, save interesting vacancies on this device, and export your shortlist. Built for job seekers in India looking for worldwide remote opportunities.</p></div></header>
+<main>
+<section class="panel">
+<h2>1. Tell your job agent what to find</h2>
+<div class="grid">
+<div class="field wide"><label for="keywords">Role / keywords</label><input id="keywords" value="executive assistant, virtual assistant, admin, operations, customer support" placeholder="e.g. executive assistant, email support"></div>
+<div class="field"><label for="region">Remote eligibility</label><select id="region"><option value="anywhere">Worldwide / anywhere</option><option value="apac">Asia-Pacific</option><option value="usa">USA (check eligibility)</option><option value="europe">Europe (check eligibility)</option><option value="india">India</option></select></div>
+<div class="field"><label for="category">Job family</label><select id="category"><option value="all">All non-IT roles</option><option value="executive assistant">Executive / Virtual Assistant</option><option value="administrative">Administration</option><option value="operations">Operations / Project Coordination</option><option value="customer support">Customer / Email Support</option><option value="human resources">HR / Recruiting</option><option value="marketing">Marketing / Content</option><option value="sales">Sales / Account Management</option><option value="finance">Finance / Bookkeeping</option></select></div>
+<div class="field"><label for="worktype">Employment type</label><select id="worktype"><option value="">Any type</option><option value="full-time">Full-time</option><option value="part-time">Part-time</option><option value="contract">Contract</option></select></div>
+<div class="field"><label for="minsalary">Minimum salary (optional)</label><input id="minsalary" type="number" min="0" placeholder="e.g. 2000 (currency varies)"></div>
+</div>
+<div class="actions"><button class="btn" id="searchBtn">Search live jobs</button><button class="btn secondary" id="resetBtn">Reset filters</button><button class="btn outline" id="exportBtn">Export shortlist CSV</button></div>
+<p class="small">Live search runs when you open the app or tap Search. Salary filters only work when a listing includes a readable salary amount; currencies and pay periods may differ.</p>
+</section>
+<section class="panel">
+<div class="status"><div><h2 style="margin-bottom:3px">2. Matching live listings</h2><span id="status">Ready to search.</span></div><span class="pill">Non‑IT filter on</span></div>
+<div id="results" class="joblist" style="margin-top:15px"><div class="empty">Tap <b>Search live jobs</b> to look for current remote vacancies.</div></div>
+</section>
+<section class="panel">
+<h2>3. Saved jobs on this device</h2>
+<p class="small">Saved jobs are kept in this browser only. They do not sync to another phone or computer. Export your shortlist before changing devices.</p>
+<div id="saved" class="saved-list"><div class="small">No saved jobs yet.</div></div>
+</section>
+<section class="panel">
+<h2>4. Search more job boards</h2>
+<p class="small">These links open fresh searches on external sites. Check each employer's location, time-zone, work-authorisation and salary requirements before applying.</p>
+<div class="links" id="boardLinks"></div>
+</section>
+<section class="panel">
+<h2>Important: what this free agent can and cannot do</h2>
+<div class="notice">This is a free static web app. It searches public job feeds when opened; it does not run continuously in the background, send alerts while closed, or apply automatically. A free GitHub Pages site can host the app, but always-on scheduled searches and notifications need a separate automation/notification service and may have limits.</div>
+<p class="small">Listings are supplied by third-party job feeds, including Jobicy and Remotive. Results may be delayed, incomplete, duplicated, expired, or subject to source terms. The app links back to the source. It does not guarantee that a role accepts applicants in India. Never pay a recruiter to get a job and never share OTPs or banking passwords.</p>
+</section>
+</main>
+<footer>Remote Non‑IT Job Agent • Free static app • Your saved shortlist stays in your browser</footer>
+<script>
+const $ = id => document.getElementById(id);
+let jobs = [], saved = [];
+try { saved = JSON.parse(localStorage.getItem('remoteJobAgentSaved') || '[]'); } catch(e) { saved = []; }
+const techWords = /\b(software engineer|developer|devops|data engineer|machine learning|ai engineer|cybersecurity|security engineer|systems engineer|network engineer|backend|frontend|full stack|programmer|sre|qa engineer|technical architect|it support engineer)\b/i;
+const nonITWords = /\b(executive assistant|virtual assistant|administrative|admin assistant|office manager|operations|project coordinator|project manager|customer support|customer success|email support|chat support|recruiter|human resources|hr manager|marketing|content|copywriter|sales|account manager|bookkeep|finance|payroll|procurement|sourcing|research assistant|community manager|appointment setter|real estate|travel coordinator|personal assistant|chief of staff|business assistant)\b/i;
+const money = s => { const m = String(s||'').match(/(\d[\d,]*(?:\.\d+)?)/); return m ? Number(m[1].replace(/,/g,'')) : null; };
+function clean(s){return String(s||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();}
+function mapJob(j,source){
+ const title=clean(j.jobTitle||j.title||j.position||j.name);
+ const company=clean(j.companyName||j.company_name||j.company||j.employer||'Company not listed');
+ const url=j.url||j.jobUrl||j.job_url||j.apply_url||'#';
+ const desc=clean(j.jobDescription||j.description||j.job_description||'');
+ const location=clean(j.jobGeo||j.job_geo||j.location||j.geo||'Remote');
+ const type=clean(j.jobType||j.job_type||j.type||'');
+ const salary=clean(j.annualSalary||j.salary||j.salaryRange||j.salary_range||'');
+ const date=clean(j.pubDate||j.published_at||j.date||'');
+ return {id:source+':'+(j.id||url||title+company),title,company,url,desc,location,type,salary,date,source};
+}
+function dedupe(arr){const seen=new Set();return arr.filter(j=>{const k=(j.title+'|'+j.company).toLowerCase();if(!j.title||seen.has(k))return false;seen.add(k);return true;});}
+function relevant(j){
+ const q=$('keywords').value.toLowerCase().split(',').map(x=>x.trim()).filter(Boolean);
+ const family=$('category').value;
+ const text=(j.title+' '+j.company+' '+j.desc).toLowerCase();
+ if(techWords.test(j.title)) return false;
+ if(family!=='all' && !text.includes(family)) {
+   const familyAliases={
+    'executive assistant':['virtual assistant','personal assistant','chief of staff','business assistant'],
+    'administrative':['admin assistant','office manager','administrative assistant'],
+    'operations':['project coordinator','project manager','business operations'],
+    'customer support':['email support','chat support','customer success'],
+    'human resources':['recruiter','hr manager','talent acquisition'],
+    'finance':['bookkeeper','payroll','accounting']
+   };
+   if(!(familyAliases[family]||[]).some(a=>text.includes(a))) return false;
+ }
+ if(q.length && !q.some(term=>text.includes(term))) return false;
+ const wanted=$('worktype').value;if(wanted && j.type && !j.type.toLowerCase().includes(wanted))return false;
+ const min=Number($('minsalary').value||0);
+ if(min && j.salary){const n=money(j.salary);if(n!==null && n<min)return false;}
+ return true;
+}
+async function fetchSources(){
+ const region=$('region').value;
+ const jobicyGeo=region==='india'?'india':region==='usa'?'usa':region==='europe'?'europe':region==='apac'?'apac':'anywhere';
+ const urls=[
+  ['Jobicy',`https://jobicy.com/api/jobs?count=100&geo=${encodeURIComponent(jobicyGeo)}`],
+  ['Remotive','https://remotive.com/api/remote-jobs?limit=100']
+ ];
+ const responses=await Promise.allSettled(urls.map(async ([name,url])=>{
+  const r=await fetch(url,{headers:{'Accept':'application/json'}});
+  if(!r.ok)throw new Error(name+' returned '+r.status);
+  const data=await r.json();
+  const list=Array.isArray(data)?data:(data.jobs||data['jobs']||data.results||[]);
+  return list.map(j=>mapJob(j,name));
+ }));
+ let out=[], errs=[];
+ responses.forEach((r,i)=>{if(r.status==='fulfilled')out=out.concat(r.value);else errs.push(urls[i][0]);});
+ return {jobs:dedupe(out),errs};
+}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderJobs(list){
+ const root=$('results');
+ if(!list.length){root.innerHTML='<div class="empty">No matching listings found in the available feeds. Try “All non-IT roles”, remove a keyword, or use the job-board links below.</div>';return;}
+ root.innerHTML=list.map(j=>`<article class="job"><div class="meta"><span class="tag">${escapeHtml(j.source)}</span><span class="tag">${escapeHtml(j.location||'Remote')}</span></div><h3>${escapeHtml(j.title)}</h3><div class="company">${escapeHtml(j.company)}</div><div class="meta">${j.type?`<span>${escapeHtml(j.type)}</span>`:''}${j.salary?`<span>Pay: ${escapeHtml(j.salary)}</span>`:''}${j.date?`<span>${escapeHtml(j.date.slice(0,10))}</span>`:''}</div><p class="small">${escapeHtml((j.desc||'Open the source listing to review the full job description and requirements.').slice(0,180))}${j.desc&&j.desc.length>180?'…':''}</p><div class="jobfoot"><a href="${escapeHtml(j.url)}" target="_blank" rel="noopener noreferrer">View job ↗</a><button class="save" data-save="${escapeHtml(j.id)}">${saved.some(s=>s.id===j.id)?'★ Saved':'☆ Save'}</button></div></article>`).join('');
+ root.querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',()=>toggleSave(b.dataset.save)));
+}
+function renderSaved(){
+ const root=$('saved');
+ if(!saved.length){root.innerHTML='<div class="small">No saved jobs yet.</div>';return;}
+ root.innerHTML=saved.map(j=>`<div class="saved-row"><div><a href="${escapeHtml(j.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(j.title)}</a><div class="small">${escapeHtml(j.company)} · ${escapeHtml(j.source)}</div></div><button class="save" data-remove="${escapeHtml(j.id)}">Remove</button></div>`).join('');
+ root.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{saved=saved.filter(s=>s.id!==b.dataset.remove);persistSaved();renderSaved();renderJobs(jobs.filter(relevant));}));
+}
+function toggleSave(id){const j=jobs.find(x=>x.id===id);if(!j)return; if(saved.some(s=>s.id===id))saved=saved.filter(s=>s.id!==id);else saved.unshift(j);persistSaved();renderSaved();renderJobs(jobs.filter(relevant));}
+function persistSaved(){try{localStorage.setItem('remoteJobAgentSaved',JSON.stringify(saved));}catch(e){}}
+async function search(){
+ $('searchBtn').disabled=true;$('status').textContent='Searching public job feeds…';
+ $('results').innerHTML='<div class="empty">Looking for current remote vacancies…</div>';
+ try{
+  const result=await fetchSources();jobs=result.jobs;
+  const filtered=jobs.filter(relevant);
+  renderJobs(filtered);
+  $('status').textContent=`Found ${jobs.length} listings in feeds; ${filtered.length} match your filters.`+(result.errs.length?' Could not reach: '+result.errs.join(', ')+'.':'');
+ }catch(e){$('status').textContent='Live feeds could not be reached from this browser/network.';$('results').innerHTML='<div class="empty">The job feeds did not respond. Use the external search links below, or try again later. This can happen because of network/API restrictions.</div>';}
+ finally{$('searchBtn').disabled=false;}
+}
+function buildBoardLinks(){
+ const q=encodeURIComponent(($('keywords').value||'remote non-IT jobs')+' remote');
+ const links=[
+ ['Google Jobs',`https://www.google.com/search?q=${q}+jobs`],
+ ['LinkedIn Jobs',`https://www.linkedin.com/jobs/search/?keywords=${q}&f_WT=2`],
+ ['Indeed',`https://www.indeed.com/jobs?q=${q}&sc=0kf%3Aattr%28DSQF7%29%3B`],
+ ['Wellfound',`https://wellfound.com/jobs`],
+ ['We Work Remotely',`https://weworkremotely.com/`],
+ ['Remotive',`https://remotive.com/remote-jobs`],
+ ['Jobicy',`https://jobicy.com/`]
+ ];
+ $('boardLinks').innerHTML=links.map(([name,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${name} ↗</a>`).join('');
+}
+function exportCsv(){
+ if(!saved.length){alert('Save at least one job before exporting.');return;}
+ const rows=[['Title','Company','Location','Type','Salary','Source','Job URL','Published'],...saved.map(j=>[j.title,j.company,j.location,j.type,j.salary,j.source,j.url,j.date])];
+ const csv=rows.map(row=>row.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='remote-non-it-job-shortlist.csv';a.click();URL.revokeObjectURL(url);
+}
+$('searchBtn').addEventListener('click',search);
+$('resetBtn').addEventListener('click',()=>{$('keywords').value='executive assistant, virtual assistant, admin, operations, customer support';$('region').value='anywhere';$('category').value='all';$('worktype').value='';$('minsalary').value='';buildBoardLinks();search();});
+$('exportBtn').addEventListener('click',exportCsv);
+['keywords','region','category','worktype','minsalary'].forEach(id=>$(id).addEventListener('change',()=>{buildBoardLinks();if(jobs.length)renderJobs(jobs.filter(relevant));}));
+renderSaved();buildBoardLinks();search();
+</script>
+</body></html>
