@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Job Agent Form Helper",
+  "version": "1.0.0",
+  "description": "Fill common application fields from your locally stored resume profile after you click the extension.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "app_name": "Worldwide Job Agent",
+  "country": "Worldwide",
+  "max_results_per_source": 100,
+  "sources": {
+    "arbeitnow": true,
+    "remotive": true,
+    "remoteok": true,
+    "jobicy": true,
+    "himalayas": true,
+    "greenhouse": true,
+    "lever": true,
+    "ashby": true
+  },
+  "ats_companies": {
+    "greenhouse": [],
+    "lever": [],
+    "ashby": []
+  },
+  "search_defaults": {
+    "workplace": "any",
+    "employment": "any",
+    "minimum_score": 20
+  },
+  "auto_apply_enabled": false,
+  "ollama_enabled": false
+}
