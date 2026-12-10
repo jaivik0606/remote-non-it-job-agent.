@@ -1,65 +1,56 @@
-# Worldwide Job Agent — Free lightweight edition
+# Worldwide Job Agent — Cloudflare Edition (JavaScript)
 
-A local-first job discovery dashboard for Windows 10 (including low-memory PCs) with a responsive interface that can also be opened from Android on the same Wi-Fi network.
+This edition replaces the Python/FastAPI backend with Cloudflare Pages Functions (JavaScript) and Cloudflare D1 (SQLite-compatible managed database). The dashboard and `/api/*` endpoints run on the same Cloudflare Pages domain, so there is no Render service URL and no CORS setup to troubleshoot.
 
-## What is included
+## Included
 
-- Resume upload: PDF, DOCX, TXT and Markdown.
-- Resume-derived role suggestions; target roles remain editable and are not limited to IT or any single industry.
-- Free public job feeds: Arbeitnow, Remotive, Remote OK, Jobicy and Himalayas.
-- Public employer ATS endpoints for Greenhouse, Lever and Ashby, configurable by company board slug.
-- SQLite storage, deduplication, filters, match scoring, job status tracking, referral/reference field and CSV export.
-- Tailoring draft and cover-letter draft based only on supplied resume text.
-- Mobile-responsive browser dashboard; no large local language model required.
+- Responsive dashboard for desktop and Android browsers.
+- Resume upload for PDF, DOCX, TXT and Markdown; PDF/DOCX text extraction runs in the JavaScript backend.
+- Resume-derived role suggestions, editable target roles and keyword-based match scoring.
+- Free public feeds: Arbeitnow, Remotive, Remote OK, Jobicy and Himalayas.
+- Optional public Greenhouse, Lever and Ashby boards configured with environment variables.
+- D1 persistence for resume/profile, discovered jobs, application status, references, recruiter contacts and follow-up dates.
+- Search filters, deduplication, job details, CSV export, tailored resume/cover-letter drafts, six CV presentation styles, batch draft preparation and recruiter follow-up tracking.
+- Chrome autofill helper retained in `../chrome-extension` (see note below).
 
-## Windows setup
+No Python runtime, paid AI API, local model or always-on PC is required. Matching and tailoring are lightweight rules, not a generative AI model.
 
-1. Install Python 3.10 or newer.
-2. Extract this ZIP to a folder.
-3. Double-click `start_windows.bat`.
-4. Open `http://127.0.0.1:8000` in the browser.
-5. Upload your resume, review suggested roles, then select **Search jobs now**.
+## Deploy on Cloudflare Pages (free tier)
 
-The first start installs small Python dependencies. No API key, paid AI plan, Ollama, Claude or ChatGPT subscription is required.
+1. Create/sign in to a Cloudflare account: https://dash.cloudflare.com/ .
+2. In **Workers & Pages → Create → Pages → Connect to Git**, connect the GitHub repository containing this project.
+3. Set the **Root directory** to `cloudflare-pages`.
+4. Set the **Build command** to `npm install --no-audit --no-fund` so the PDF/DOCX parsing packages are installed. Set the **Build output directory** to `.` (the current project root).
+5. Deploy. Cloudflare Pages will serve `index.html` and the Functions under `functions/api/`.
+6. In **Storage & databases → D1 SQL Database**, create a database named `worldwide-job-agent-db`.
+7. Open the database's **Console**, paste the contents of `migrations/0001_init.sql`, and execute it.
+8. In your Pages project, open **Settings → Functions → D1 database bindings**. Add a binding with variable name `DB` and select `worldwide-job-agent-db`. Save and redeploy.
+9. In **Settings → Variables and Secrets**, add a secret named `APP_API_KEY`. Generate a long random password (at least 32 characters). Do not put it in GitHub or in source files.
+10. Redeploy after adding the binding and secret. Open your Pages site, enter the secret in the dashboard's **Cloudflare APP_API_KEY secret** field, and tap **Connect**. Leave Backend URL blank.
+11. Open `https://YOUR-PAGES-SITE.pages.dev/api/health`. It should return JSON with `ok: true`. The dashboard's status should then say Connected after the key is entered.
 
-## Android access
+### Optional company ATS boards
 
-Run the app on your Windows computer. Connect the Android phone to the same Wi-Fi network, find the Windows computer's local IPv4 address (`ipconfig`), then open `http://WINDOWS-IP:8000` on the phone. Allow Python through Windows Firewall on a private network if prompted. The server must remain running. This is a responsive web dashboard, not a standalone Android APK.
+In Pages project **Settings → Variables and Secrets**, optionally add comma-separated variables:
+- `GREENHOUSE_BOARDS` — public Greenhouse board slugs
+- `LEVER_BOARDS` — public Lever company slugs
+- `ASHBY_BOARDS` — public Ashby job-board slugs
 
-## Add company career sites
+Use public board slugs only. Do not add private account URLs or credentials. Redeploy after changing variables.
 
-Edit `config.json`. Add the company's public ATS board slug under `ats_companies`:
-- Greenhouse: `greenhouse` array
-- Lever: `lever` array
-- Ashby: `ashby` array
+## Important privacy and free-tier notes
 
-Examples of slug format are the segment used in the public board URL. Do not add private account URLs or credentials. Restart the app after editing.
+- This is a **single-owner / trusted-user** deployment. The resume and job records are stored in one D1 database. Anyone who has both the site address and `APP_API_KEY` can access that shared data. Keep the key private and do not share it. The dashboard stores the key in that browser's local storage; enter it separately on each device/browser.
+- Do not disable the API-key protection. The health endpoint is public but reveals only whether the service is alive and the job count / resume-loaded flag.
+- Cloudflare free-plan limits and product terms can change. D1 is persistent managed storage, but it has quotas and request limits; large-scale frequent polling may exceed them.
+- The app is not a fully isolated multi-user SaaS. Do not use one shared deployment for unrelated users or upload sensitive documents if you cannot protect the key.
+- Public job feeds may rate-limit, change their schemas or be unavailable. A failed source is reported separately; it does not mean there are no jobs.
+- This is a broad starter set, not 90+ board integrations and not a guarantee of finding every vacancy worldwide.
+- Application drafts are prepared for manual review. The app does not submit applications, bypass logins/CAPTCHAs, send recruiter emails or track email opens.
+- Tailoring reorders resume content and uses existing facts only. It does not invent qualifications, employers, dates or metrics. Review all drafts.
+- CV Studio downloads HTML. Open the file and use **Print → Save as PDF** to create a PDF. The six styles are lightweight, not premium graphic templates.
+- The Chrome extension helper is not yet wired to the Cloudflare deployment. To use it with this cloud edition, edit `chrome-extension/popup.js` and set its API base URL to your Cloudflare Pages site; then update `manifest.json` host permissions to that site. It only fills common fields and never clicks Submit.
 
-## Matching and accuracy
+## Local testing
 
-The match score is a transparent, lightweight keyword-overlap heuristic with a small title/workplace bonus. It is **not** an employer ATS score, probability of interview, or guarantee of eligibility. Inspect each job and compare the full requirements with your experience. The score improves when the resume includes accurate skills, role titles and experience details.
-
-Tailoring reorders existing resume lines; it does not invent qualifications or metrics. Review and edit every generated draft before use.
-
-## Important limitations
-
-- Public endpoints vary, can rate-limit or change without notice. A source error is displayed; it does not mean no jobs exist.
-- This is a broad starter set of free public sources, not a live integration of every job board worldwide and not a guarantee of finding every vacancy. It does not bypass logins, CAPTCHAs, paywalls or private/unadvertised listings.
-- This version prepares drafts and opens official application pages. It does **not** automatically submit applications, create accounts, answer employer screening questions or store credentials. Those steps need your review and explicit authorization, and many sites prohibit automation.
-- The app stores resume text and job history locally in `data/jobs.sqlite3`. Keep the folder private and delete it if you no longer want that local data retained.
-
-## Troubleshooting
-
-- If a PDF yields no text, it may be scanned; use an OCR/text-based copy or DOCX/TXT.
-- If port 8000 is busy, edit the last line of `start_windows.bat` and use another port.
-- If a source is unavailable, retry later; sources are independent.
-
-## Arya-inspired workflow additions
-
-- **CV Studio:** six selectable lightweight DOCX styles (Professional, Modern, Minimal, Classic, Creative, Sidebar), job-specific keyword comparison and downloadable CV. The generated CV reorders source resume lines and never invents experience or metrics.
-- **Batch preparation:** select up to 20 saved jobs and prepare a grouped view of CV keyword matches and application email drafts. This is preparation, not bulk submission.
-- **Form autofill helper:** optional Chrome extension in `chrome-extension/`. Load it as an unpacked extension in Chrome from `chrome://extensions` (enable Developer mode, then choose Load unpacked and select the `chrome-extension` folder) while the local server is running. Click the extension on a supported application page to fill common name, email and phone fields extracted from the uploaded resume. It does not click Submit and does not handle custom screening questions, CAPTCHA or login.
-- **Recruiter contact research:** each job has a recruiter panel with a public web-search shortcut and fields to save verified name, email, role and source URL. No private contact harvesting is performed.
-- **Follow-up tracker:** save follow-up due dates and see the follow-up queue. The app generates application email drafts, but sending and email-open tracking are not built in. Sending requires an authorized email account integration; open tracking requires a compliant email tracking provider and recipient privacy controls.
-
-The six CV styles are intentionally simple to keep DOCX generation fast on a 4 GB PC. They are not six premium graphic designs. Always inspect the downloaded document before sending it.
+Install Node.js 20+, then from `cloudflare-pages` run `npm install`. For local Pages Functions + D1 testing, install Wrangler and use `npx wrangler pages dev . --d1 DB=<your-database-id>`. Configure a local `APP_API_KEY` secret using Wrangler's local secrets workflow. Production deployment through the Cloudflare dashboard is simpler for first-time setup.
